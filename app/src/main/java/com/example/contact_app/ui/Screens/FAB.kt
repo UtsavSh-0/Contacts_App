@@ -1,4 +1,4 @@
-package com.example.contact_app.ui.Screens
+package com.example.contact_app.ui.screens
 
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons

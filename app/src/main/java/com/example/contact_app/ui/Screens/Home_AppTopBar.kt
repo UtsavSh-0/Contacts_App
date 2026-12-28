@@ -1,4 +1,4 @@
-package com.example.contact_app.ui.Screens
+package com.example.contact_app.ui.screens
 
 import android.R.attr.fontWeight
 import android.R.attr.text

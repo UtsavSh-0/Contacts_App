@@ -1,4 +1,4 @@
-package com.example.contact_app.ui.Screens
+package com.example.contact_app.ui.screens
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.HorizontalDivider
