@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import com.example.contact_app.ui.screens.Contacts
+import com.example.contact_app.ui.screens.NavGraph2
 import com.example.contact_app.ui.theme.Contact_AppTheme
 
 class MainActivity : ComponentActivity() {
@@ -13,7 +14,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             Contact_AppTheme {
-                Contacts()
+               NavGraph2()
             }
         }
     }

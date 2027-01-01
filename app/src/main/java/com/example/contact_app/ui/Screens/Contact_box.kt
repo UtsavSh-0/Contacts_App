@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -25,30 +24,33 @@ import androidx.compose.ui.unit.sp
 
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
-fun ContactCards(modifier: Modifier = Modifier) {
-    Card(modifier = Modifier.fillMaxWidth(),
-        shape=RoundedCornerShape(20.dp),
-        colors= CardDefaults.cardColors(
+fun ContactCards(
+    name: String = "My Contact",
+    onClick: () -> Unit = {},
+    modifier: Modifier = Modifier,
+) {
+    Card(
+        onClick = onClick,
+        modifier = modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(20.dp),
+        colors = CardDefaults.cardColors(
             containerColor = Color.LightGray
         ),
-        border=BorderStroke(1.dp, Color.DarkGray)
+        border = BorderStroke(1.dp, Color.DarkGray)
     ) {
         Row(
             modifier=Modifier.fillMaxWidth()
                 .padding(16.dp)
         ){
-            IconButton(
-                onClick = { /*TODO*/ },
-                modifier = Modifier.size(24.dp)
-            ){
+
                 Icon(
                     imageVector = Icons.Default.Contacts,
                     contentDescription = "Call"
                 )
-            }
+
             Spacer(modifier=Modifier.width(15.dp))
             Text(
-                text="My Contact",
+                text = name,
                 fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
                 fontSize = 20.sp
             )
