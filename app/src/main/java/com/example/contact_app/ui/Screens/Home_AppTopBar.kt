@@ -1,7 +1,5 @@
 package com.example.contact_app.ui.screens
 
-import android.R.attr.fontWeight
-import android.R.attr.text
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Search

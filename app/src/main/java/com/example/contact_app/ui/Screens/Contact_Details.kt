@@ -1,5 +1,8 @@
 package com.example.contact_app.ui.screens
 
+import android.content.Intent
+import android.net.Uri
+import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -20,9 +23,9 @@ import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Message
 import androidx.compose.material.icons.filled.RingVolume
 import androidx.compose.material.icons.filled.Save
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.VideoCall
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -32,14 +35,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.platform.LocalContext
+import androidx.core.content.ContextCompat.startActivity
 import androidx.navigation.NavHostController
 
 @Composable
-fun contactcard(navController: NavHostController,
-    modifier: Modifier = Modifier) {
+fun contactcard(
+    navController: NavHostController,
+    modifier: Modifier = Modifier
+) {
+    val context = LocalContext.current
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -68,6 +75,19 @@ fun contactcard(navController: NavHostController,
                 horizontalArrangement = Arrangement.spacedBy(16.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
+                IconButton(onClick = {
+                    val intent = Intent(Intent.ACTION_SEND).apply {
+                        type = "text/plain"
+                        putExtra(Intent.EXTRA_TEXT, "Contact Name: My Contact Name, Phone Number=123456789")
+                    }
+                    context.startActivity(Intent.createChooser(intent, "Share Contact"))
+                }) {
+                    Icon(
+                        imageVector = Icons.Default.Share,
+                        contentDescription = "Share",
+                        modifier = Modifier.size(29.dp),
+                    )
+                }
                 Icon(
                     imageVector = Icons.Default.Star,
                     contentDescription = "Favorite",
@@ -107,7 +127,10 @@ fun contactcard(navController: NavHostController,
                     )
 
                 IconButton(
-                    onClick = {},
+                    onClick = {
+                        val intent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:123456789"))
+                        context.startActivity(intent)
+                    },
                     modifier = actionButtonModifier,
                 ) {
                     Icon(
@@ -116,7 +139,16 @@ fun contactcard(navController: NavHostController,
                     )
                 }
                 IconButton(
-                    onClick = {},
+                    onClick = {
+
+                            val intent=Intent(Intent.ACTION_SEND)
+                            intent.type="text/plain"
+                            intent.setPackage("com.google.android.apps.messaging")
+                            intent.putExtra(Intent.EXTRA_TEXT,"Message")
+                            context.startActivity(intent)
+
+
+                    },
                     modifier = actionButtonModifier,
                 ) {
                     Icon(
@@ -125,7 +157,11 @@ fun contactcard(navController: NavHostController,
                     )
                 }
                 IconButton(
-                    onClick = {},
+                    onClick = {
+                        val intent=Intent(Intent.ACTION_VIEW)
+                        intent.data=Uri.parse("https://meet.google.com/home")
+                        context.startActivity(intent)
+                    },
                     modifier = actionButtonModifier,
                 ) {
                     Icon(
@@ -137,9 +173,11 @@ fun contactcard(navController: NavHostController,
             Spacer(modifier = Modifier.height(20.dp))
             Column(){
                 Card(
-                        modifier = Modifier.fillMaxWidth(),
-
-
+                    onClick = {
+                        val intent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:123456789"))
+                        context.startActivity(intent)
+                    },
+                    modifier = Modifier.fillMaxWidth(),
                 ){
                 Row(
                     modifier= Modifier
@@ -167,7 +205,12 @@ fun contactcard(navController: NavHostController,
                 Spacer(modifier=Modifier.height(20.dp))
                 Card(
                     modifier = Modifier.fillMaxWidth(),
+                    onClick = {
+                        val intent=Intent(Intent.ACTION_MAIN)
+                        intent.setPackage("com.android.settings")
+                        context.startActivity(intent)
 
+                    }
 
                     ){
                     Row(
@@ -224,7 +267,21 @@ fun contactcard(navController: NavHostController,
                 )
                 Spacer(modifier=Modifier.height(5.dp))
 
-                Card(){
+                Card(
+                    onClick = {
+                        val intent=Intent(Intent.ACTION_MAIN)
+                        intent.setPackage("com.whatsapp")
+                        try{
+                            context.startActivity(intent)
+                        } catch(e:Exception){
+                            Toast.makeText(context,"Whatsapp is not installed. Switched to Defaults",Toast.LENGTH_SHORT).show()
+                                val intent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:123456789"))
+                                context.startActivity(intent)
+
+                        }
+
+                    }
+                ){
                         Row(modifier=Modifier.fillMaxWidth().padding(16.dp)){
                             Icon(
                                 imageVector = Icons.Default.Message,
@@ -235,7 +292,23 @@ fun contactcard(navController: NavHostController,
                         }
                 }
                 Spacer(modifier=Modifier.height(10.dp))
-                Card(){
+                Card(
+                    onClick = {
+                        val intent=Intent(Intent.ACTION_MAIN)
+                        intent.setPackage("com.whatsapp")
+                        try{
+                            context.startActivity(intent)
+                        } catch(e:Exception){
+                            Toast.makeText(context,"Whatsapp is not installed. Switched to Defaults",Toast.LENGTH_SHORT).show()
+                            val intent=Intent(Intent.ACTION_SEND)
+                            intent.type="text/plain"
+                            intent.setPackage("com.google.android.apps.messaging")
+                            intent.putExtra(Intent.EXTRA_TEXT,"Download Message or Install Whatsapp")
+                            context.startActivity(intent)
+                        }
+
+                    }
+                ){
                     Row(modifier=Modifier.fillMaxWidth().padding(16.dp)){
                         Icon(
                             imageVector = Icons.Default.Call,
@@ -246,7 +319,21 @@ fun contactcard(navController: NavHostController,
                     }
                 }
                 Spacer(modifier=Modifier.height(10.dp))
-                Card(){
+                Card(
+                    onClick = {
+                        val intent=Intent(Intent.ACTION_MAIN)
+                        intent.setPackage("com.whatsapp")
+                        try{
+                            context.startActivity(intent)
+                        } catch(e:Exception){
+                            Toast.makeText(context,"Whatsapp is not installed. Switched to Defaults",Toast.LENGTH_SHORT).show()
+                            val intent=Intent(Intent.ACTION_VIEW)
+                            intent.data=Uri.parse("https://meet.google.com/home")
+                            context.startActivity(intent)
+                        }
+
+                    }
+                ){
                     Row(modifier=Modifier.fillMaxWidth().padding(16.dp)){
                         Icon(
                             imageVector = Icons.Default.VideoCall,
